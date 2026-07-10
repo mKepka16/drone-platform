@@ -68,7 +68,7 @@ Over SSH, clone this repo and run the setup script (as the `epas` user, not
 with sudo — the script escalates itself where needed):
 
 ```bash
-git clone git@github.com:mKepka16/drone-platform.git /home/epas/drone-platform
+git clone https://github.com/mKepka16/drone-platform.git /home/epas/drone-platform
 /home/epas/drone-platform/setup/setup_system_jetson.sh
 ```
 
