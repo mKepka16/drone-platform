@@ -1,0 +1,29 @@
+{
+    "ROS2 C++ Node Template": {
+        "prefix": "nodecpp",
+        "body": [
+            "#include \"rclcpp/rclcpp.hpp\"",
+            "",
+            "class ${1:MyCustomNode} : public rclcpp::Node",
+            "{",
+            "public:",
+            "    $1() : Node(\"${2:node_name}\")",
+            "    {",
+            "        $0",
+            "    }",
+            "",
+            "private:",
+            "};",
+            "",
+            "int main(int argc, char **argv)",
+            "{",
+            "    rclcpp::init(argc, argv);",
+            "    auto node = std::make_shared<$1>();",
+            "    rclcpp::spin(node);",
+            "    rclcpp::shutdown();",
+            "    return 0;",
+            "}"
+        ],
+        "description": "ROS2 C++ Node Template"
+    }
+}
