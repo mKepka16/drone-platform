@@ -81,14 +81,14 @@ and how to use them.
 
 ## 6. ROS 2 workspace
 
-Create the workspace:
+Create the workspace, named after the project this Jetson flies:
 
 ```bash
-mkdir -p /home/epas/ros2_ws/src
+mkdir -p /home/epas/ros_workspaces/ros2_ws_<project>/src
 ```
 
-`/home/epas/ros2_ws` should be the **only ROS 2 workspace on the device**, even
-when it hosts packages from multiple projects. See
-[ros2-workspace.md](ros2-workspace.md) for the conventions.
+Workspaces are scoped per project, not per device — see
+[ros2-workspace.md](ros2-workspace.md) for why and for the full conventions.
+A device that only flies one project just ends up with one workspace.
 
 The Jetson is now ready for project-specific setup.

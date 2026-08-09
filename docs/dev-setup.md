@@ -43,15 +43,16 @@ echo "source /opt/ros/humble/setup.bash" >> ~/.bashrc
 source ~/.bashrc
 ```
 
-## 3. Create the ROS 2 workspace
+## 3. Create a ROS 2 workspace
 
 ```bash
-mkdir -p ~/ros2_ws/src
+mkdir -p ~/ros_workspaces/ros2_ws_<project>/src
 ```
 
-`~/ros2_ws` should be the **only ROS 2 workspace on the machine**, shared by
-all projects. See [ros2-workspace.md](ros2-workspace.md) for the layout and
-build conventions.
+Workspaces are scoped **per project**, not shared across all of them — if you
+work on more than one club project, each gets its own workspace under
+`~/ros_workspaces/`. See [ros2-workspace.md](ros2-workspace.md) for why and
+for the layout and build conventions.
 
 ## 4. Verify
 
@@ -62,4 +63,4 @@ ros2 doctor               # ROS 2 environment sanity check
 ```
 
 The machine is now ready for project-specific setup — clone project repos
-into `~/ros2_ws/src` and follow their READMEs.
+into `~/ros_workspaces/ros2_ws_<project>/src` and follow their READMEs.
