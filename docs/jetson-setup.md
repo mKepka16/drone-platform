@@ -62,7 +62,7 @@ ssh epas@<jetson-tailscale-hostname>
 From this point on, do everything over SSH — the serial console and the
 monitor are no longer needed.
 
-## 5. System packages (ROS 2 Humble + Micro XRCE-DDS Agent)
+## 5. System packages (ROS 2 Humble + Micro XRCE-DDS Agent + tools)
 
 Over SSH, clone this repo and run the setup script (as the `epas` user, not
 with sudo — the script escalates itself where needed):
@@ -74,6 +74,10 @@ git clone https://github.com/mKepka16/drone-platform.git /home/epas/drone-platfo
 
 This takes a while (it builds the XRCE agent from source). The script is
 idempotent — safe to re-run if it gets interrupted.
+
+Besides ROS 2 and the XRCE agent, it installs `tmux`, `mosh`, and
+`ros-humble-web-video-server` — see [tools.md](tools.md) for what they're for
+and how to use them.
 
 ## 6. ROS 2 workspace
 

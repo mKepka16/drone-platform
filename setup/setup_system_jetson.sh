@@ -3,6 +3,9 @@
 # NVIDIA Jetson with JetPack 6.x (Ubuntu 22.04, aarch64).
 #   - ROS 2 Humble (ros-base) + rqt for on-device debugging
 #   - eProsima Micro-XRCE-DDS-Agent installed as `MicroXRCEAgent`
+#   - tmux, to keep sessions running after SSH disconnects
+#   - mosh, for a connection that survives Wi-Fi drops and roaming
+#   - web_video_server, to view ROS 2 image topics in a browser
 #
 # No PX4 SITL and no Gazebo here - the real flight controller talks to the
 # agent over UART. Versions are pinned to match px4_msgs (release/1.15) and
@@ -64,6 +67,22 @@ sudo apt-get install -y \
 log "Installing rqt..."
 sudo apt-get install -y ros-humble-rqt ros-humble-rqt-common-plugins
 
+# tmux: keeps long-running sessions (agent, nodes) alive across SSH disconnects
+log "Installing tmux..."
+sudo apt-get install -y tmux
+
+# mosh: the Jetson is often reached over flaky Wi-Fi (e.g. tethered near a
+# drone during field tests), where plain SSH stalls on packet loss and dies
+# on a roamed/changed IP - mosh keeps the session responsive and reconnects
+# automatically instead of leaving a frozen terminal
+log "Installing mosh..."
+sudo apt-get install -y mosh
+
+# web_video_server: streams ROS 2 image topics over HTTP, so the camera can be
+# watched from a laptop on the tailnet without a monitor on the Jetson
+log "Installing web_video_server..."
+sudo apt-get install -y ros-humble-web-video-server
+
 if [[ ! -f /etc/ros/rosdep/sources.list.d/20-default.list ]]; then
     log "Initializing rosdep..."
     sudo rosdep init
@@ -91,5 +110,11 @@ log "Done."
 log "  ROS 2 Humble:   /opt/ros/humble"
 log "  MicroXRCEAgent: $(command -v MicroXRCEAgent)"
 log ""
-log "Start the agent against the flight controller UART, e.g.:"
-log "  MicroXRCEAgent serial --dev /dev/ttyTHS1 -b 921600"
+log "Bring the flight stack up, e.g.:"
+log "  ros2 launch <project>_bringup real.launch.py"
+log ""
+log "Stream camera topics to a browser:"
+log "  ros2 run web_video_server web_video_server"
+log "  then open http://<jetson-tailscale-hostname>:8080/"
+log ""
+log "See docs/tools.md for tmux, mosh, and web_video_server usage."
