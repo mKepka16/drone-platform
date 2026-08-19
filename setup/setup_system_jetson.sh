@@ -8,7 +8,7 @@
 #   - web_video_server, to view ROS 2 image topics in a browser
 #
 # No PX4 SITL and no Gazebo here - the real flight controller talks to the
-# agent over UART. Versions are pinned to match px4_msgs (release/1.15) and
+# agent over UART. Versions are pinned to match px4_msgs (release/1.17) and
 # the tested setup. The script is idempotent: each step is skipped if already
 # satisfied.
 set -euo pipefail

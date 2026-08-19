@@ -6,7 +6,7 @@
 #   - PX4-Autopilot (SITL) at $PX4_AUTOPILOT_DIR (default: ~/PX4-Autopilot)
 #   - eProsima Micro-XRCE-DDS-Agent installed as `MicroXRCEAgent`
 #
-# Versions are pinned to match px4_msgs (release/1.15) and the tested setup.
+# Versions are pinned to match px4_msgs (release/1.17) and the tested setup.
 # Run as a regular user, not with sudo - the script escalates itself where
 # needed. The script is idempotent: each step is skipped if already satisfied.
 #
@@ -17,7 +17,7 @@ set -euo pipefail
 
 PX4_AUTOPILOT_DIR="${PX4_AUTOPILOT_DIR:-$HOME/PX4-Autopilot}"
 PX4_REPO="https://github.com/PX4/PX4-Autopilot.git"
-PX4_TAG="v1.15.4"
+PX4_TAG="v1.17.0"
 
 XRCE_AGENT_DIR="${XRCE_AGENT_DIR:-$HOME/Micro-XRCE-DDS-Agent}"
 XRCE_AGENT_REPO="https://github.com/eProsima/Micro-XRCE-DDS-Agent.git"

@@ -23,7 +23,7 @@ The script installs:
 - **ROS 2 Humble** (`ros-humble-desktop` — includes rqt and rviz2) plus
   colcon, rosdep and vcstool
 - **Gazebo Harmonic** with the ROS bridge (`ros-humble-ros-gzharmonic`)
-- **PX4-Autopilot v1.15.4** cloned to `~/PX4-Autopilot` (override with
+- **PX4-Autopilot v1.17.0** cloned to `~/PX4-Autopilot` (override with
   `PX4_AUTOPILOT_DIR`), with the PX4 toolchain and a `px4_sitl_default` build
 - **Micro-XRCE-DDS-Agent v2.4.3** built from source and installed as
   `MicroXRCEAgent`
